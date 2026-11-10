@@ -42,20 +42,12 @@
     <MakeDir Directories="$(DestFolder)" Condition="!Exists('$(DestFolder)')" />
 
     <!-- Copy the main DLL -->
-    <Copy SourceFiles="$(TargetDir)$(TargetName).dll"
-          DestinationFolder="$(DestFolder)"
-          SkipUnchangedFiles="false" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).dll" DestinationFolder="$(DestFolder)" SkipUnchangedFiles="false" />
 
     <!-- Copy the PDB (debug symbols), if it exists -->
-    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb"
-          DestinationFolder="$(DestFolder)"
-          Condition="Exists('$(TargetDir)$(TargetName).pdb')"
-          SkipUnchangedFiles="false" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(DestFolder)" Condition="Exists('$(TargetDir)$(TargetName).pdb')" SkipUnchangedFiles="false" />
 
     <!-- Copy the XML documentation file, if it exists -->
-    <Copy SourceFiles="$(TargetDir)$(TargetName).xml"
-          DestinationFolder="$(DestFolder)"
-          Condition="Exists('$(TargetDir)$(TargetName).xml')"
-          SkipUnchangedFiles="false" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).xml" DestinationFolder="$(DestFolder)" Condition="Exists('$(TargetDir)$(TargetName).xml')" SkipUnchangedFiles="false" />
   </Target>
 </Project>

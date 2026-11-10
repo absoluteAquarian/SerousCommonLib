@@ -41,6 +41,20 @@ public sealed class GuidSerializer : TagSerializer<Guid, TagCompound> {
 		};
 	}
 
+	internal static bool IsValidTag(TagCompound tag) {
+		return tag.TryGet("a", out int _)
+			&& tag.TryGet("b", out short _)
+			&& tag.TryGet("c", out short _)
+			&& tag.TryGet("d", out byte _)
+			&& tag.TryGet("e", out byte _)
+			&& tag.TryGet("f", out byte _)
+			&& tag.TryGet("g", out byte _)
+			&& tag.TryGet("h", out byte _)
+			&& tag.TryGet("i", out byte _)
+			&& tag.TryGet("j", out byte _)
+			&& tag.TryGet("k", out byte _);
+	}
+
 	[UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_a")]
 	extern static ref int Guid__a(ref Guid guid);
 
@@ -74,3 +88,18 @@ public sealed class GuidSerializer : TagSerializer<Guid, TagCompound> {
 	[UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_k")]
 	extern static ref byte Guid__k(ref Guid guid);
 }
+
+#if DEBUG
+internal class DebugGuidSerializer : TagSerializer<Guid, string>
+{
+	public override Guid Deserialize(string tag)
+	{
+		return new Guid(tag);
+	}
+
+	public override string Serialize(Guid value)
+	{
+		return value.ToString();
+	}
+}
+#endif

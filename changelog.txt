@@ -3,3 +3,4 @@ You can find the DLL, PDB and XML files in the mod's [url=https://github.com/abs
 
 - Added the [i]BaseCallFunction[/i] API from Magic Storage
 - Added a new [i]SpriteBatchCapture[/i] class for capturing [i]SpriteBatch.Begin()[/i] parameters
+- Updated [i]GuidSerializer[/i] to not throw if another mod attempts to a similar serializer (e.g. WebCom) 
