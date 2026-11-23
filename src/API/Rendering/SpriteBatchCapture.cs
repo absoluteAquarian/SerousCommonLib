@@ -8,39 +8,39 @@ namespace SerousCommonLib.API.Rendering;
 /// </summary>
 public class SpriteBatchCapture
 {
-    /// <summary/>
-    public readonly SpriteBatch spriteBatch;
+	/// <summary/>
+	public readonly SpriteBatch spriteBatch;
 
-    // 1-to-1 mapping to the fields affected by SpriteBatch.Begin()
+	// 1-to-1 mapping to the fields affected by SpriteBatch.Begin()
 
-    /// <summary/>
-    public readonly SpriteSortMode sortMode;
-    /// <summary/>
-    public readonly BlendState blendState;
-    /// <summary/>
-    public readonly SamplerState samplerState;
-    /// <summary/>
-    public readonly DepthStencilState depthStencilState;
-    /// <summary/>
-    public readonly RasterizerState rasterizerState;
-    /// <summary/>
-    public readonly Effect customEffect;
-    /// <summary/>
-    public readonly Matrix transformMatrix;
+	/// <summary/>
+	public readonly SpriteSortMode sortMode;
+	/// <summary/>
+	public readonly BlendState blendState;
+	/// <summary/>
+	public readonly SamplerState samplerState;
+	/// <summary/>
+	public readonly DepthStencilState depthStencilState;
+	/// <summary/>
+	public readonly RasterizerState rasterizerState;
+	/// <summary/>
+	public readonly Effect customEffect;
+	/// <summary/>
+	public readonly Matrix transformMatrix;
 
-    /// <summary>
-    /// Captures the current state of a <see cref="SpriteBatch"/> instance.
-    /// </summary>
-    /// <param name="spriteBatch">The <see cref="SpriteBatch"/> instance to capture the state of.</param>
-    public SpriteBatchCapture(SpriteBatch spriteBatch)
-    {
-        this.spriteBatch = spriteBatch;
-        sortMode = spriteBatch.sortMode;
-        blendState = spriteBatch.blendState;
-        samplerState = spriteBatch.samplerState;
-        depthStencilState = spriteBatch.depthStencilState;
-        rasterizerState = spriteBatch.rasterizerState;
-        customEffect = spriteBatch.customEffect;
-        transformMatrix = spriteBatch.transformMatrix;
-    }
+	/// <summary>
+	/// Captures the current state of a <see cref="SpriteBatch"/> instance.
+	/// </summary>
+	/// <param name="spriteBatch">The <see cref="SpriteBatch"/> instance to capture the state of.</param>
+	public SpriteBatchCapture(SpriteBatch spriteBatch)
+	{
+		this.spriteBatch = spriteBatch;
+		sortMode = spriteBatch.sortMode;
+		blendState = spriteBatch.blendState;
+		samplerState = spriteBatch.samplerState;
+		depthStencilState = spriteBatch.depthStencilState;
+		rasterizerState = spriteBatch.rasterizerState;
+		customEffect = spriteBatch.customEffect;
+		transformMatrix = spriteBatch.transformMatrix;
+	}
 }
