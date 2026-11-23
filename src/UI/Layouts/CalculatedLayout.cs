@@ -6,187 +6,211 @@ using System.Diagnostics.CodeAnalysis;
 using Terraria.UI;
 
 #nullable enable
-namespace SerousCommonLib.UI.Layouts {
-	internal class CalculatedLayout {
-		private CalculatedLayout _parent;
-		private readonly HashSet<CalculatedLayout> _children = [];
+namespace SerousCommonLib.UI.Layouts
+{
+    internal class CalculatedLayout
+    {
+        private CalculatedLayout _parent;
+        private readonly HashSet<CalculatedLayout> _children = [];
 
-		private readonly Dictionary<LayoutEdge, List<LayoutDimensionLink>> _linksByType = new() {
-			[LayoutEdge.Left] = [],
-			[LayoutEdge.Top] = [],
-			[LayoutEdge.Right] = [],
-			[LayoutEdge.Bottom] = []
-		};
+        private readonly Dictionary<LayoutEdge, List<LayoutDimensionLink>> _linksByType = new()
+        {
+            [LayoutEdge.Left] = [],
+            [LayoutEdge.Top] = [],
+            [LayoutEdge.Right] = [],
+            [LayoutEdge.Bottom] = []
+        };
 
-		public CalculatedLayout Parent => _parent;
+        public CalculatedLayout Parent => _parent;
 
-		private LayoutDimension _left;
-		public virtual LayoutDimension Left {
-			get => _left;
-			set {
-				_left = value;
-				foreach (LayoutDimensionLink link in _linksByType[LayoutEdge.Left])
-					link.Evaluate();
-			}
-		}
+        private LayoutDimension _left;
+        public virtual LayoutDimension Left
+        {
+            get => _left;
+            set
+            {
+                _left = value;
+                foreach (LayoutDimensionLink link in _linksByType[LayoutEdge.Left])
+                    link.Evaluate();
+            }
+        }
 
-		private LayoutDimension _top;
-		public virtual LayoutDimension Top {
-			get => _top;
-			set {
-				_top = value;
-				foreach (LayoutDimensionLink link in _linksByType[LayoutEdge.Top])
-					link.Evaluate();
-			}
-		}
+        private LayoutDimension _top;
+        public virtual LayoutDimension Top
+        {
+            get => _top;
+            set
+            {
+                _top = value;
+                foreach (LayoutDimensionLink link in _linksByType[LayoutEdge.Top])
+                    link.Evaluate();
+            }
+        }
 
-		private LayoutDimension _right;
-		public virtual LayoutDimension Right {
-			get => _right;
-			set {
-				_right = value;
-				foreach (LayoutDimensionLink link in _linksByType[LayoutEdge.Right])
-					link.Evaluate();
-			}
-		}
+        private LayoutDimension _right;
+        public virtual LayoutDimension Right
+        {
+            get => _right;
+            set
+            {
+                _right = value;
+                foreach (LayoutDimensionLink link in _linksByType[LayoutEdge.Right])
+                    link.Evaluate();
+            }
+        }
 
-		private LayoutDimension _bottom;
-		public virtual LayoutDimension Bottom {
-			get => _bottom;
-			set {
-				_bottom = value;
-				foreach (LayoutDimensionLink link in _linksByType[LayoutEdge.Bottom])
-					link.Evaluate();
-			}
-		}
+        private LayoutDimension _bottom;
+        public virtual LayoutDimension Bottom
+        {
+            get => _bottom;
+            set
+            {
+                _bottom = value;
+                foreach (LayoutDimensionLink link in _linksByType[LayoutEdge.Bottom])
+                    link.Evaluate();
+            }
+        }
 
-		public float Width => Right - Left;
+        public float Width => Right - Left;
 
-		public float Height => Bottom - Top;
+        public float Height => Bottom - Top;
 
-		public RectangleF CalculatedArea => new RectangleF(Left, Top, Width, Height);
+        public RectangleF CalculatedArea => new RectangleF(Left, Top, Width, Height);
 
-		public readonly WeakReference<UIElement>? source;
-		public readonly LayoutAttributes? attributes;
+        public readonly WeakReference<UIElement>? source;
+        public readonly LayoutAttributes? attributes;
 
-		internal CalculatedLayout(UIElement? source, LayoutAttributes? attributes, CalculatedLayout parent) {
-			this.source = source.AsWeakReference();
-			this.attributes = attributes;
-			_parent = parent;
-		}
+        internal CalculatedLayout(UIElement? source, LayoutAttributes? attributes, CalculatedLayout parent)
+        {
+            this.source = source.AsWeakReference();
+            this.attributes = attributes;
+            _parent = parent;
+        }
 
-		public static CalculatedLayout GetScreenLayout() => new ReadOnlyCalculatedLayout(null, null!);
+        public static CalculatedLayout GetScreenLayout() => new ReadOnlyCalculatedLayout(null, null!);
 
-		public bool TryGetElement([NotNullWhen(true)] out UIElement? element) {
-			if (source?.TryGetTarget(out element) is not true) {
-				element = null;
-				return false;
-			}
+        public bool TryGetElement([NotNullWhen(true)] out UIElement? element)
+        {
+            if (source?.TryGetTarget(out element) is not true)
+            {
+                element = null;
+                return false;
+            }
 
-			return element is not null;
-		}
+            return element is not null;
+        }
 
-		public CalculatedLayout AssignWidth(float width, in LayoutGravity gravity, Vector2 parentSize) {
-			RectangleF area = CalculatedArea;
-			area.InflateWithLayout(width - area.Width, 0, gravity, parentSize);
+        public CalculatedLayout AssignWidth(float width, in LayoutGravity gravity, Vector2 parentSize)
+        {
+            RectangleF area = CalculatedArea;
+            area.InflateWithLayout(width - area.Width, 0, gravity, parentSize);
 
-			Left = new LayoutDimension(area.X);
-			Right = new LayoutDimension(area.X + width);
-			Top = new LayoutDimension(area.Y);
-			Bottom = new LayoutDimension(area.Y + area.Height);
+            Left = new LayoutDimension(area.X);
+            Right = new LayoutDimension(area.X + width);
+            Top = new LayoutDimension(area.Y);
+            Bottom = new LayoutDimension(area.Y + area.Height);
 
-			return this;
-		}
+            return this;
+        }
 
-		public CalculatedLayout AssignHeight(float height, in LayoutGravity gravity, Vector2 parentSize) {
-			RectangleF area = CalculatedArea;
-			area.InflateWithLayout(0, height - area.Height, gravity, parentSize);
+        public CalculatedLayout AssignHeight(float height, in LayoutGravity gravity, Vector2 parentSize)
+        {
+            RectangleF area = CalculatedArea;
+            area.InflateWithLayout(0, height - area.Height, gravity, parentSize);
 
-			Left = new LayoutDimension(area.X);
-			Right = new LayoutDimension(area.X + area.Width);
-			Top = new LayoutDimension(area.Y);
-			Bottom = new LayoutDimension(area.Y + height);
+            Left = new LayoutDimension(area.X);
+            Right = new LayoutDimension(area.X + area.Width);
+            Top = new LayoutDimension(area.Y);
+            Bottom = new LayoutDimension(area.Y + height);
 
-			return this;
-		}
+            return this;
+        }
 
-		public CalculatedLayout AssignChild(CalculatedLayout child) {
-			child._parent?._children.Remove(child);
+        public CalculatedLayout AssignChild(CalculatedLayout child)
+        {
+            child._parent?._children.Remove(child);
 
-			_children.Add(child);
-			child._parent = this;
-			return this;
-		}
+            _children.Add(child);
+            child._parent = this;
+            return this;
+        }
 
-		public CalculatedLayout LinkDimension(CalculatedLayout dependent, LayoutConstraint dependentConstraint) {
-			LayoutEdge edge = dependentConstraint.type.GetAnchorEdgeFromConstraint();
-			LayoutDimensionLink link = new(dependent, this, dependentConstraint);
+        public CalculatedLayout LinkDimension(CalculatedLayout dependent, LayoutConstraint dependentConstraint)
+        {
+            LayoutEdge edge = dependentConstraint.type.GetAnchorEdgeFromConstraint();
+            LayoutDimensionLink link = new(dependent, this, dependentConstraint);
 
-			_linksByType[edge].Add(link);
+            _linksByType[edge].Add(link);
 
-			foreach (LayoutDimensionLink oppositeLink in _linksByType[edge.GetOppositeEdge()]) {
-				if (object.ReferenceEquals(oppositeLink.depdendent, dependent)) {
-					// An opposite edge has been found, link the two together
-					link.oppositeSide = oppositeLink;
-					oppositeLink.oppositeSide = link;
-					break;
-				}
-			}
+            foreach (LayoutDimensionLink oppositeLink in _linksByType[edge.GetOppositeEdge()])
+            {
+                if (object.ReferenceEquals(oppositeLink.depdendent, dependent))
+                {
+                    // An opposite edge has been found, link the two together
+                    link.oppositeSide = oppositeLink;
+                    oppositeLink.oppositeSide = link;
+                    break;
+                }
+            }
 
-			return this;
-		}
+            return this;
+        }
 
-		internal void EvaluateHorizontalConstraints() {
-			foreach (LayoutDimensionLink link in _linksByType[LayoutEdge.Left])
-				link.Evaluate();
-			foreach (LayoutDimensionLink link in _linksByType[LayoutEdge.Right])
-				link.Evaluate();
-		}
+        internal void EvaluateHorizontalConstraints()
+        {
+            foreach (LayoutDimensionLink link in _linksByType[LayoutEdge.Left])
+                link.Evaluate();
+            foreach (LayoutDimensionLink link in _linksByType[LayoutEdge.Right])
+                link.Evaluate();
+        }
 
-		internal void EvaluateVerticalConstraints() {
-			foreach (LayoutDimensionLink link in _linksByType[LayoutEdge.Top])
-				link.Evaluate();
-			foreach (LayoutDimensionLink link in _linksByType[LayoutEdge.Bottom])
-				link.Evaluate();
-		}
+        internal void EvaluateVerticalConstraints()
+        {
+            foreach (LayoutDimensionLink link in _linksByType[LayoutEdge.Top])
+                link.Evaluate();
+            foreach (LayoutDimensionLink link in _linksByType[LayoutEdge.Bottom])
+                link.Evaluate();
+        }
 
-		public Vector2 GetChildContainerSize() {
-			Vector2 size = new Vector2(Width, Height);
-			if (!TryGetElement(out var self))
-				return size;
+        public Vector2 GetChildContainerSize()
+        {
+            Vector2 size = new Vector2(Width, Height);
+            if (!TryGetElement(out var self))
+                return size;
 
-			size.X -= self.MarginLeft + self.MarginRight + self.PaddingLeft + self.PaddingRight;
-			size.Y -= self.MarginTop + self.MarginBottom + self.PaddingTop + self.PaddingBottom;
+            size.X -= self.MarginLeft + self.MarginRight + self.PaddingLeft + self.PaddingRight;
+            size.Y -= self.MarginTop + self.MarginBottom + self.PaddingTop + self.PaddingBottom;
 
-			if (size.X < 0)
-				size.X = 0;
-			if (size.Y < 0)
-				size.Y = 0;
+            if (size.X < 0)
+                size.X = 0;
+            if (size.Y < 0)
+                size.Y = 0;
 
-			return size;
-		}
+            return size;
+        }
 
-		public virtual void ToTerrariaDimensions(UIElement element, out CalculatedStyle innerDims, out CalculatedStyle dims, out CalculatedStyle outerDims) {
-			float x = Left;
-			float y = Top;
-			float width = Width;
-			float height = Height;
+        public virtual void ToTerrariaDimensions(UIElement element, out CalculatedStyle innerDims, out CalculatedStyle dims, out CalculatedStyle outerDims)
+        {
+            float x = Left;
+            float y = Top;
+            float width = Width;
+            float height = Height;
 
-			outerDims = new CalculatedStyle(x, y, width, height);
-			
-			x += element.MarginLeft;
-			y += element.MarginTop;
-			width -= element.MarginLeft + element.MarginRight;
-			height -= element.MarginTop + element.MarginBottom;
+            outerDims = new CalculatedStyle(x, y, width, height);
 
-			dims = new CalculatedStyle(x, y, width, height);
+            x += element.MarginLeft;
+            y += element.MarginTop;
+            width -= element.MarginLeft + element.MarginRight;
+            height -= element.MarginTop + element.MarginBottom;
 
-			x += element.PaddingLeft;
-			y += element.PaddingTop;
-			width -= element.PaddingLeft + element.PaddingRight;
-			height -= element.PaddingTop + element.PaddingBottom;
+            dims = new CalculatedStyle(x, y, width, height);
 
-			innerDims = new CalculatedStyle(x, y, width, height);
-		}
-	}
+            x += element.PaddingLeft;
+            y += element.PaddingTop;
+            width -= element.PaddingLeft + element.PaddingRight;
+            height -= element.PaddingTop + element.PaddingBottom;
+
+            innerDims = new CalculatedStyle(x, y, width, height);
+        }
+    }
 }
